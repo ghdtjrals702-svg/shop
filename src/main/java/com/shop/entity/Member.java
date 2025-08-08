@@ -9,7 +9,7 @@ import lombok.ToString;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Entity
-@Table(name = "member_id")
+@Table(name = "member")
 @Getter
 @Setter
 @ToString
