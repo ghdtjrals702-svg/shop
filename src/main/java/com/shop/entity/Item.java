@@ -1,19 +1,19 @@
 package com.shop.entity;
 
 import com.shop.constant.ItemSellStatus;
+import com.shop.dto.ItemFormDto;
+import com.shop.exception.OutOfStockException;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
-import java.time.LocalDateTime;
-
-    @Entity
+@Entity
     @Table
     @Getter
     @Setter
     @ToString
-    public class Item {
+    public class Item extends BaseEntity {
         @Id
         @Column(name = "item_id")
         @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -33,10 +33,25 @@ import java.time.LocalDateTime;
         private String itemDetail;
 
         @Enumerated(EnumType.STRING)
-        private ItemSellStatus itemSellstatus;
+        private ItemSellStatus itemSellStatus;
 
-        private LocalDateTime regTime;
+        public void updateItem(ItemFormDto itemFormDto) {
+            this.itemNm = itemFormDto.getItemNm();
+            this.price = itemFormDto.getPrice();
+            this.stockNumber = itemFormDto.getStockNumber();
+            this.itemDetail = itemFormDto.getItemDetail();
+            this.itemSellStatus = itemFormDto.getItemSellStatus();
 
-        private LocalDateTime updateTime;
+        }
+
+        public void removeStock(int count) {
+            int restStock = this.stockNumber - stockNumber;
+            if (restStock < 0) {
+                throw new OutOfStockException("상품의 재고가 부족합니다." +
+                        "현재 재고 수량 : " + this.stockNumber + ")");
+            }
+            this.stockNumber = restStock;
+        }
+
     }
 

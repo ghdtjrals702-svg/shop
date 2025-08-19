@@ -1,14 +1,16 @@
-package com.shop.repository;
+package com.shop.repository.item;
 
+import com.shop.dto.ItemSearchDto;
 import com.shop.entity.Item;
-import org.hibernate.cache.spi.support.AbstractReadWriteAccess;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
-public interface ItemRepository  extends JpaRepository<Item,Long> {
+public interface ItemRepository  extends JpaRepository<Item,Long>, ItemRepositoryCustom {
 
     List<Item> findByItemNm(String itemNm);
     /*
@@ -43,6 +45,5 @@ public interface ItemRepository  extends JpaRepository<Item,Long> {
 
     @Query(value = "SELECT * FROM item i WHERE i.item_Detail LIKE %:itemDetail% ORDER BY i.price DESC", nativeQuery = true)
     List<Item> findByItemDetailByNative(String itemDetail);
-
 
 }
